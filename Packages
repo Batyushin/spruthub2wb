@@ -4,10 +4,10 @@ Architecture: all
 Maintainer: Дмитрий Батюшин (@red_ik) <admin@batyushin.ru>
 Depends: nodejs, mosquitto
 Filename: pool/main/spruthub2wb_1.0.0_all.deb
-Size: 1099830
-MD5sum: 4939a5779e0fdbe9a4ec90bf6c7e2cdd
-SHA1: 04dfda51d907b40e00308a56a184550ed57ddaa8
-SHA256: f685a4558c40c74ead26e52c10d7af3de86b2e985d606457a6ed11ddf524caab
+Size: 1099628
+MD5sum: 7e1f6822d283ae516a998146da1ee87f
+SHA1: b2bd65da92a61089089c38d5cf592860404f6c72
+SHA256: 3c0a6ea3a48d286c364a197e5c71f7e3bc8bdccd999ad4b1782a91378960cb56
 Section: misc
 Priority: optional
 Homepage: https://github.com/Batyushin/spruthub2wb
