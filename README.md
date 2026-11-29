@@ -17,7 +17,7 @@
 ## Сборка и установка на Wiren Board
 
 ```bash
-git clone [https://github.com/Batyushin/spruthub2wb.git](https://github.com/Batyushin/spruthub2wb.git)
+git clone https://github.com/Batyushin/spruthub2wb.git
 cd spruthub2wb
 chmod +x build.sh
 ./build.sh
