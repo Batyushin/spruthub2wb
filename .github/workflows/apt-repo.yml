@@ -6,9 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 jobs:
   build-and-deploy:
@@ -38,27 +36,9 @@ jobs:
           dpkg-scanpackages --multiversion pool/ > Packages
           gzip -k -f Packages
           apt-ftparchive release . > Release
-          cat <<EOF > index.html
-          <!doctype html>
-          <html>
-            <head><meta charset="utf-8"><title>spruthub2wb APT Repository</title></head>
-            <body>
-              <h1>spruthub2wb APT Repository</h1>
-              <p>Установка на Wiren Board:</p>
-              <pre>echo "deb [trusted=yes] https://batyushin.github.io/spruthub2wb ./" > /etc/apt/sources.list.d/spruthub2wb.list
-          apt update && apt install -y spruthub2wb</pre>
-            </body>
-          </html>
-          EOF
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: 'repo'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./repo
