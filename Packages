@@ -1,0 +1,17 @@
+Package: spruthub2wb
+Version: 1.0.0
+Architecture: all
+Maintainer: Дмитрий Батюшин (@red_ik) <admin@batyushin.ru>
+Depends: nodejs, mosquitto
+Filename: pool/main/spruthub2wb_1.0.0_all.deb
+Size: 1099830
+MD5sum: 4939a5779e0fdbe9a4ec90bf6c7e2cdd
+SHA1: 04dfda51d907b40e00308a56a184550ed57ddaa8
+SHA256: f685a4558c40c74ead26e52c10d7af3de86b2e985d606457a6ed11ddf524caab
+Section: misc
+Priority: optional
+Homepage: https://github.com/Batyushin/spruthub2wb
+Description: Wiren Board MQTT integration for Sprut.hub accessories
+ Auto-discovers Sprut.hub accessories via MQTT and exposes selected devices
+ in Wiren Board UI with Russian titles and transliterated MQTT topics.
+
