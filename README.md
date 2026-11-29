@@ -17,9 +17,30 @@
 ## Сборка и установка на Wiren Board
 
 ```bash
-git clone https://github.com/Batyushin/spruthub2wb.git
+git clone [https://github.com/Batyushin/spruthub2wb.git](https://github.com/Batyushin/spruthub2wb.git)
 cd spruthub2wb
 chmod +x build.sh
 ./build.sh
 dpkg -i spruthub2wb_1.0.0_all.deb
+```
 
+## Настройка
+
+1. Откройте веб-интерфейс контроллера Wiren Board.
+2. Перейдите в **Настройки → Конфигурационные файлы → Интеграция Sprut.hub (spruthub2wb)**.
+3. Через несколько секунд после запуска службы в таблице появятся все найденные аксессуары Sprut.hub.
+4. Отметьте галочкой **Вкл** нужные устройства (при необходимости задайте своё имя) и нажмите **Сохранить**.
+
+## Удаление с контроллера
+
+Для обычного удаления пакета с сохранением файла настроек `/etc/spruthub2wb.conf`:
+
+```bash
+apt remove spruthub2wb
+```
+
+Для **полного удаления** пакета вместе с конфигурационным файлом, страницей настроек и всеми созданными виртуальными устройствами (`/devices/sh_*`) из MQTT-брокера:
+
+```bash
+apt purge spruthub2wb
+```

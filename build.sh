@@ -42,7 +42,7 @@ EOF
 echo "/etc/spruthub2wb.conf" > "$BUILD_DIR/DEBIAN/conffiles"
 
 # postinst: запускаем сервис и обновляем схемы wb-mqtt-confed
-cat <<EOF > "$BUILD_DIR/DEBIAN/postinst"
+cat <<'EOF' > "$BUILD_DIR/DEBIAN/postinst"
 #!/bin/sh
 set -e
 systemctl daemon-reload
@@ -53,13 +53,28 @@ EOF
 chmod 755 "$BUILD_DIR/DEBIAN/postinst"
 
 # prerm: останавливаем сервис при удалении
-cat <<EOF > "$BUILD_DIR/DEBIAN/prerm"
+cat <<'EOF' > "$BUILD_DIR/DEBIAN/prerm"
 #!/bin/sh
 set -e
 systemctl stop spruthub2wb.service || true
 systemctl disable spruthub2wb.service || true
 EOF
 chmod 755 "$BUILD_DIR/DEBIAN/prerm"
+
+# postrm: очищаем схему в UI и удаляем retained-топики /devices/sh_* при purge
+cat <<'EOF' > "$BUILD_DIR/DEBIAN/postrm"
+#!/bin/sh
+set -e
+systemctl daemon-reload
+systemctl restart wb-mqtt-confed.service || true
+
+if [ "$1" = "purge" ] && command -v mosquitto_sub >/dev/null 2>&1; then
+    timeout 2 mosquitto_sub -h 127.0.0.1 -t '/devices/sh_+/#' -v 2>/dev/null | cut -d' ' -f1 | sort -u | while read -r topic; do
+        [ -n "$topic" ] && mosquitto_pub -h 127.0.0.1 -t "$topic" -n -r
+    done
+fi
+EOF
+chmod 755 "$BUILD_DIR/DEBIAN/postrm"
 
 dpkg-deb --build "$BUILD_DIR" "${PKG_NAME}_${PKG_VER}_all.deb"
 rm -rf "$BUILD_DIR"

@@ -1,0 +1,5 @@
+.idea/
+.gigaide/
+build_deb/
+*.deb
+node_modules/
