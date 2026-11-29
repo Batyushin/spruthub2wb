@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "title": "Интеграция Sprut.hub (spruthub2wb)",
+  "description": "Проброс выбранных аксессуаров Sprut.hub в виртуальные устройства Wiren Board с русскими именами. Автор: Дмитрий Батюшин (@red_ik) — github.com/Batyushin/spruthub2wb",
+  "configFile": {
+    "path": "/etc/spruthub2wb.conf",
+    "service": "spruthub2wb"
+  },
+  "properties": {
+    "base_topic": {
+      "type": "string",
+      "title": "Базовый MQTT-топик Sprut.hub",
+      "description": "Определяется автоматически (например, Sprut.hub-D7BCB0C79CD23D5B_1). Оставьте пустым для автопоиска.",
+      "default": "",
+      "propertyOrder": 10
+    },
+    "auto_discover": {
+      "type": "boolean",
+      "format": "checkbox",
+      "title": "Автоматически добавлять новые устройства в список ниже",
+      "default": true,
+      "propertyOrder": 20
+    },
+    "devices": {
+      "type": "array",
+      "format": "table",
+      "title": "Устройства Sprut.hub (отметьте нужные галочкой)",
+      "propertyOrder": 30,
+      "items": {
+        "type": "object",
+        "title": "Устройство",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "format": "checkbox",
+            "title": "Вкл",
+            "default": false,
+            "propertyOrder": 1
+          },
+          "id": {
+            "type": "string",
+            "title": "ID в Sprut.hub",
+            "readonly": true,
+            "propertyOrder": 2
+          },
+          "sprut_name": {
+            "type": "string",
+            "title": "Имя в Sprut.hub",
+            "readonly": true,
+            "propertyOrder": 3
+          },
+          "custom_name": {
+            "type": "string",
+            "title": "Своё имя в WB (необязательно)",
+            "default": "",
+            "propertyOrder": 4
+          }
+        }
+      }
+    }
+  }
+}

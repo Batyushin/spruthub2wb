@@ -1,0 +1,16 @@
+{
+  "name": "spruthub2wb",
+  "version": "1.0.0",
+  "description": "Wiren Board MQTT integration for Sprut.hub accessories",
+  "main": "index.js",
+  "author": "Дмитрий Батюшин (@red_ik) <me@batyushin.ru> (https://batyushin.ru)",
+  "homepage": "https://github.com/Batyushin/spruthub2wb",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Batyushin/spruthub2wb.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "mqtt": "^5.3.0"
+  }
+}

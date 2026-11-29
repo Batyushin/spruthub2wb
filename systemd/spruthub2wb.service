@@ -1,0 +1,16 @@
+[Unit]
+Description=spruthub2wb — Wiren Board MQTT integration for Sprut.hub
+Documentation=https://github.com/Batyushin/spruthub2wb
+After=mosquitto.service wb-mqtt-confed.service
+Requires=mosquitto.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node /usr/lib/spruthub2wb/index.js
+Restart=always
+RestartSec=3
+Environment=CONFIG_PATH=/etc/spruthub2wb.conf
+Environment=MQTT_BROKER=mqtt://127.0.0.1:1883
+
+[Install]
+WantedBy=multi-user.target
